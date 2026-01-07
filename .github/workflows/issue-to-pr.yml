@@ -1,0 +1,192 @@
+name: Issue to PR
+
+on:
+  issues:
+    types: [opened, labeled]
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+jobs:
+  create-pr:
+    runs-on: ubuntu-latest
+    # Only run if the issue has the 'add-site' label or was created from the add-site template
+    if: contains(github.event.issue.labels.*.name, 'add-site') || contains(github.event.issue.body, '### Site Name')
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Parse issue and create site entry
+        id: parse_issue
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          ISSUE_AUTHOR: ${{ github.event.issue.user.login }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+        run: |
+          python -c "
+          import os
+          import re
+          import sys
+          import yaml
+          from pathlib import Path
+
+          issue_body = os.environ['ISSUE_BODY']
+          author = os.environ['ISSUE_AUTHOR']
+          issue_number = os.environ['ISSUE_NUMBER']
+
+          # Parse form fields from issue body
+          def parse_field(body, field_name):
+              pattern = rf'### {field_name}\s*\n+(.+?)(?=\n###|\Z)'
+              match = re.search(pattern, body, re.DOTALL)
+              if match:
+                  return match.group(1).strip()
+              return ''
+
+          # Extract fields
+          name = parse_field(issue_body, 'Site Name')
+          url = parse_field(issue_body, 'Site URL')
+          category = parse_field(issue_body, 'Category')
+          tags = parse_field(issue_body, 'Tags')
+          notes = parse_field(issue_body, 'Notes')
+          requires_login = 'yes' in parse_field(issue_body, 'Requires Login').lower()
+
+          if not name or not url:
+              print('Missing required fields: name or url')
+              sys.exit(1)
+
+          # Generate ID
+          domain = url.replace('https://', '').replace('http://', '').split('/')[0]
+          if domain.startswith('www.'):
+              domain = domain[4:]
+          site_id = re.sub(r'[^a-z0-9]+', '-', domain.lower()).strip('-')[:64]
+
+          # Parse tags
+          tag_list = [t.strip().lower().replace(' ', '-') for t in tags.split(',') if t.strip()]
+          tag_list.append('needs_review')
+
+          # Create site entry
+          site = {
+              'id': site_id,
+              'name': name,
+              'url': url if url.startswith('http') else f'https://{url}',
+              'category': category.lower().replace(' ', '-') if category else 'utilities',
+              'tags': tag_list,
+              'features': {'requires_login': requires_login} if requires_login else {},
+              'notes': notes[:200] if notes else f'Added via issue #{issue_number}',
+              'added_by': author,
+              'status': 'active',
+          }
+
+          # Load existing sites
+          sites_file = Path('data/sites.yaml')
+          with open(sites_file, 'r') as f:
+              data = yaml.safe_load(f)
+
+          # Check for duplicate
+          existing_domains = set()
+          for s in data.get('sites', []):
+              d = s.get('url', '').replace('https://', '').replace('http://', '').split('/')[0]
+              if d.startswith('www.'):
+                  d = d[4:]
+              existing_domains.add(d)
+
+          if domain in existing_domains:
+              print(f'Site already exists: {domain}')
+              with open(os.environ['GITHUB_OUTPUT'], 'a') as f:
+                  f.write('duplicate=true\n')
+              sys.exit(0)
+
+          # Add site
+          data.setdefault('sites', []).append(site)
+
+          # Save
+          with open(sites_file, 'w') as f:
+              yaml.dump(data, f, default_flow_style=False, allow_unicode=True, sort_keys=False)
+
+          print(f'Added site: {name} ({url})')
+
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as f:
+              f.write(f'site_id={site_id}\n')
+              f.write(f'site_name={name}\n')
+              f.write('duplicate=false\n')
+          "
+
+      - name: Configure Git
+        if: steps.parse_issue.outputs.duplicate != 'true'
+        run: |
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
+
+      - name: Create branch and commit
+        if: steps.parse_issue.outputs.duplicate != 'true'
+        id: create_branch
+        env:
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+        run: |
+          BRANCH_NAME="add-site/issue-$ISSUE_NUMBER"
+          echo "branch_name=$BRANCH_NAME" >> $GITHUB_OUTPUT
+
+          git checkout -b "$BRANCH_NAME"
+          git add data/sites.yaml
+          git commit -m "feat: add ${{ steps.parse_issue.outputs.site_name }}
+
+          Closes #$ISSUE_NUMBER"
+          git push -u origin "$BRANCH_NAME"
+
+      - name: Create Pull Request
+        if: steps.parse_issue.outputs.duplicate != 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+        run: |
+          gh pr create \
+            --title "feat: add ${{ steps.parse_issue.outputs.site_name }}" \
+            --body "## Add Site Request
+
+          This PR adds a new site to the catalog based on issue #$ISSUE_NUMBER.
+
+          ### Review Checklist
+
+          - [ ] Verify the site is appropriate for the catalog
+          - [ ] Confirm category assignment is correct
+          - [ ] Add relevant tags if missing
+          - [ ] Update feature flags if needed
+          - [ ] Remove the \`needs_review\` tag after verification
+
+          ---
+          Closes #$ISSUE_NUMBER" \
+            --label "needs-review"
+
+      - name: Comment on duplicate
+        if: steps.parse_issue.outputs.duplicate == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+        run: |
+          gh issue comment $ISSUE_NUMBER \
+            --body "This site already exists in the catalog. Closing as duplicate."
+          gh issue close $ISSUE_NUMBER
+
+      - name: Comment on success
+        if: steps.parse_issue.outputs.duplicate != 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+        run: |
+          gh issue comment $ISSUE_NUMBER \
+            --body "Thank you for your submission! A PR has been created to add this site. A maintainer will review it shortly."

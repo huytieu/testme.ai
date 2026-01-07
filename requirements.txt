@@ -1,0 +1,15 @@
+# Test Sites Catalog - Python Dependencies
+# Python 3.11+
+
+# YAML parsing
+PyYAML>=6.0
+
+# JSON Schema validation
+jsonschema>=4.17
+
+# HTTP requests
+requests>=2.28
+
+# HTML parsing for discovery
+beautifulsoup4>=4.12
+lxml>=4.9

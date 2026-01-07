@@ -1,0 +1,100 @@
+name: Add a Site
+description: Submit a new site to be added to the catalog
+title: "[Add Site]: "
+labels: ["add-site"]
+assignees: []
+
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for submitting a site to the Test Sites Catalog!
+
+        Please fill out the form below. A maintainer will review your submission and create a PR if approved.
+
+        **Important:** Only submit sites that are:
+        - Publicly accessible (no private/internal sites)
+        - Legal and appropriate
+        - Useful for software testing purposes
+
+  - type: input
+    id: site_name
+    attributes:
+      label: Site Name
+      description: The human-readable name of the site
+      placeholder: "e.g., Example Store"
+    validations:
+      required: true
+
+  - type: input
+    id: site_url
+    attributes:
+      label: Site URL
+      description: The full URL of the site (https preferred)
+      placeholder: "https://example.com"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      description: Primary category for the site
+      options:
+        - e-commerce
+        - social-media
+        - news-media
+        - finance
+        - productivity
+        - entertainment
+        - education
+        - government
+        - healthcare
+        - travel
+        - utilities
+        - apis-data
+        - test-sandbox
+    validations:
+      required: true
+
+  - type: input
+    id: tags
+    attributes:
+      label: Tags
+      description: Comma-separated list of tags (see categories.generated.md for options)
+      placeholder: "forms, search, authentication, responsive"
+    validations:
+      required: false
+
+  - type: dropdown
+    id: requires_login
+    attributes:
+      label: Requires Login
+      description: Does the site require login for core functionality?
+      options:
+        - "No"
+        - "Yes"
+    validations:
+      required: true
+
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes
+      description: Brief notes about the site (max 200 characters)
+      placeholder: "Great for testing e-commerce checkout flows"
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: confirmation
+    attributes:
+      label: Confirmation
+      description: Please confirm the following
+      options:
+        - label: This site is publicly accessible
+          required: true
+        - label: This site is legal and appropriate for inclusion
+          required: true
+        - label: I have verified the URL is correct
+          required: true

@@ -1,0 +1,87 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/test-sites-catalog/schema.json",
+  "title": "Test Sites Catalog Schema",
+  "description": "Schema for validating site entries in the test sites catalog",
+  "type": "object",
+  "required": ["sites"],
+  "properties": {
+    "sites": {
+      "type": "array",
+      "description": "List of site entries",
+      "items": {
+        "$ref": "#/definitions/site"
+      }
+    }
+  },
+  "definitions": {
+    "site": {
+      "type": "object",
+      "required": ["name", "url", "category", "status"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]*[a-z0-9]$|^[a-z0-9]$",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Unique slug identifier (auto-generated if absent)"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "description": "Human-readable site name"
+        },
+        "url": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https?://",
+          "description": "Site URL (https preferred)"
+        },
+        "category": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Primary category (must exist in categories.yaml)"
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true,
+          "default": [],
+          "description": "Tags for additional classification"
+        },
+        "features": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "boolean"
+          },
+          "default": {},
+          "description": "Boolean feature flags"
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "Brief notes about the site"
+        },
+        "added_by": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-]+$",
+          "description": "GitHub handle of contributor"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["active", "flaky", "down", "blocked"],
+          "description": "Current availability status"
+        },
+        "last_checked": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO8601 timestamp of last status check"
+        }
+      }
+    }
+  }
+}

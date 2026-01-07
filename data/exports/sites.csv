@@ -1,0 +1,52 @@
+id,name,url,category,tags,status,notes,added_by,last_checked,requires_login,has_api,allows_automation,has_captcha
+the-internet-heroku,The Internet (Heroku),https://the-internet.herokuapp.com,test-sandbox,practice-target|webdriver-friendly|forms|authentication|dynamic-content,active,Classic Selenium practice site with many UI patterns,catalog-maintainers,,False,False,True,False
+automationexercise,Automation Exercise,https://automationexercise.com,test-sandbox,practice-target|forms|authentication|pagination,active,Full e-commerce flow practice site,catalog-maintainers,,False,False,True,False
+saucedemo,Sauce Demo,https://www.saucedemo.com,test-sandbox,practice-target|authentication|webdriver-friendly|forms,active,Sauce Labs demo store for testing,catalog-maintainers,,True,False,True,False
+demoblaze,Demoblaze,https://www.demoblaze.com,test-sandbox,practice-target|authentication|api-driven|dynamic-content,active,Product store demo for testing,catalog-maintainers,,False,False,True,False
+uitestingplayground,UI Testing Playground,http://uitestingplayground.com,test-sandbox,practice-target|dynamic-content|webdriver-friendly,active,Challenges for UI test automation,catalog-maintainers,,False,False,True,False
+demoqa,DemoQA,https://demoqa.com,test-sandbox,practice-target|forms|data-tables|webdriver-friendly,active,ToolsQA practice site with various widgets,catalog-maintainers,,False,False,True,False
+parabank,Parabank,https://parabank.parasoft.com,test-sandbox,practice-target|authentication|forms|data-tables,active,Demo banking application for testing,catalog-maintainers,,True,False,True,False
+httpbin,httpbin,https://httpbin.org,test-sandbox,public-api|cors-enabled|practice-target,active,HTTP request/response testing service,catalog-maintainers,,False,True,True,False
+reqres,Reqres,https://reqres.in,test-sandbox,public-api|cors-enabled|demo-data|practice-target,active,Fake REST API for testing and prototyping,catalog-maintainers,,False,True,True,False
+jsonplaceholder,JSONPlaceholder,https://jsonplaceholder.typicode.com,test-sandbox,public-api|cors-enabled|demo-data,active,Free fake API for testing and prototyping,catalog-maintainers,,False,True,True,False
+restful-booker,Restful Booker,https://restful-booker.herokuapp.com,test-sandbox,public-api|practice-target|authentication,active,API playground for booking system,catalog-maintainers,,False,True,True,False
+amazon,Amazon,https://www.amazon.com,e-commerce,search|pagination|dynamic-content|authentication|images|responsive,active,"Major e-commerce platform, rate limits aggressive automation",catalog-maintainers,,False,False,False,True
+ebay,eBay,https://www.ebay.com,e-commerce,search|pagination|authentication|images|forms,active,Auction and shopping site,catalog-maintainers,,False,False,False,True
+etsy,Etsy,https://www.etsy.com,e-commerce,search|pagination|images|responsive,active,Handmade and vintage marketplace,catalog-maintainers,,False,False,False,False
+bbc-news,BBC News,https://www.bbc.com/news,news-media,static-content|responsive|images|video|accessibility,active,UK public broadcaster news site,catalog-maintainers,,False,False,False,False
+reuters,Reuters,https://www.reuters.com,news-media,static-content|images|responsive|search,active,International news agency,catalog-maintainers,,False,False,False,False
+npr,NPR,https://www.npr.org,news-media,static-content|audio|responsive|search,active,US public radio with articles and podcasts,catalog-maintainers,,False,False,False,False
+hackernews,Hacker News,https://news.ycombinator.com,news-media,static-content|pagination|mpa,active,"Tech news aggregator, simple HTML structure",catalog-maintainers,,False,True,False,False
+usagov,USA.gov,https://www.usa.gov,government,search|static-content|accessibility|responsive,active,US government portal,catalog-maintainers,,False,False,False,False
+govuk,GOV.UK,https://www.gov.uk,government,search|static-content|accessibility|responsive|forms,active,"UK government services portal, excellent accessibility",catalog-maintainers,,False,False,False,False
+data-gov,Data.gov,https://data.gov,government,search|data-tables|public-api|documents,active,US government open data portal,catalog-maintainers,,False,True,False,False
+github-api,GitHub API,https://api.github.com,apis-data,public-api|cors-enabled|rate-limited,active,"GitHub REST API, requires token for higher rate limits",catalog-maintainers,,False,True,False,False
+openweathermap,OpenWeatherMap,https://openweathermap.org,apis-data,public-api|maps|real-time,active,"Weather data API, free tier available",catalog-maintainers,,True,True,False,False
+pokeapi,PokeAPI,https://pokeapi.co,apis-data,public-api|cors-enabled|demo-data,active,Free Pokemon data API,catalog-maintainers,,False,True,True,False
+restcountries,REST Countries,https://restcountries.com,apis-data,public-api|cors-enabled|demo-data,active,RESTful API for country data,catalog-maintainers,,False,True,False,False
+openlibrary,Open Library,https://openlibrary.org,apis-data,public-api|search|open-source,active,Open book data from Internet Archive,catalog-maintainers,,False,True,False,False
+wikipedia,Wikipedia,https://en.wikipedia.org,utilities,search|static-content|public-api|open-source,active,Free encyclopedia with API access,catalog-maintainers,,False,True,False,False
+archive-org,Internet Archive,https://archive.org,utilities,search|documents|video|audio|public-api,active,Digital library and Wayback Machine,catalog-maintainers,,False,True,False,False
+wolframalpha,Wolfram Alpha,https://www.wolframalpha.com,utilities,search|dynamic-content|charts,active,Computational knowledge engine,catalog-maintainers,,False,True,False,False
+speedtest,Speedtest by Ookla,https://www.speedtest.net,utilities,dynamic-content|javascript-required|charts,active,Internet speed test utility,catalog-maintainers,,False,False,False,False
+khan-academy,Khan Academy,https://www.khanacademy.org,education,video|authentication|responsive|spa,active,Free educational videos and exercises,catalog-maintainers,,False,False,False,False
+w3schools,W3Schools,https://www.w3schools.com,education,static-content|search|responsive,active,Web development tutorials and references,catalog-maintainers,,False,False,False,False
+mdn,MDN Web Docs,https://developer.mozilla.org,education,static-content|search|responsive|open-source,active,Mozilla web development documentation,catalog-maintainers,,False,False,False,False
+freecodecamp,freeCodeCamp,https://www.freecodecamp.org,education,authentication|forms|responsive|open-source,active,Free coding bootcamp and certifications,catalog-maintainers,,True,False,False,False
+booking,Booking.com,https://www.booking.com,travel,search|forms|dynamic-content|maps|responsive,active,Hotel and accommodation booking,catalog-maintainers,,False,False,False,False
+tripadvisor,TripAdvisor,https://www.tripadvisor.com,travel,search|pagination|images|responsive,active,Travel reviews and booking,catalog-maintainers,,False,False,False,False
+openstreetmap,OpenStreetMap,https://www.openstreetmap.org,travel,maps|search|open-source|public-api,active,Free editable map of the world,catalog-maintainers,,False,True,False,False
+imdb,IMDb,https://www.imdb.com,entertainment,search|pagination|images|responsive,active,Movie and TV database,catalog-maintainers,,False,False,False,False
+spotify-web,Spotify Web Player,https://open.spotify.com,entertainment,audio|authentication|spa|dynamic-content,active,"Music streaming, requires login for full features",catalog-maintainers,,True,True,False,False
+soundcloud,SoundCloud,https://soundcloud.com,entertainment,audio|search|authentication|dynamic-content,active,Audio streaming platform,catalog-maintainers,,False,True,False,False
+yahoo-finance,Yahoo Finance,https://finance.yahoo.com,finance,charts|real-time|search|data-tables,active,Stock quotes and financial news,catalog-maintainers,,False,True,False,False
+xe,XE Currency,https://www.xe.com,finance,search|real-time|charts,active,Currency converter and exchange rates,catalog-maintainers,,False,False,False,False
+webmd,WebMD,https://www.webmd.com,healthcare,search|static-content|responsive,active,Health information portal,catalog-maintainers,,False,False,False,False
+mayoclinic,Mayo Clinic,https://www.mayoclinic.org,healthcare,search|static-content|accessibility|responsive,active,Medical information from Mayo Clinic,catalog-maintainers,,False,False,False,False
+todoist,Todoist,https://todoist.com,productivity,authentication|spa|dynamic-content|responsive,active,Task management application,catalog-maintainers,,True,True,False,False
+notion-site,Notion,https://www.notion.so,productivity,authentication|spa|dynamic-content,active,Workspace and note-taking app,catalog-maintainers,,True,True,False,False
+trello,Trello,https://trello.com,productivity,authentication|spa|dynamic-content|responsive,active,Kanban-style project management,catalog-maintainers,,True,True,False,False
+reddit,Reddit,https://www.reddit.com,social-media,authentication|pagination|infinite-scroll|dynamic-content,active,Social news and discussion platform,catalog-maintainers,,False,True,False,False
+twitter,X (Twitter),https://x.com,social-media,authentication|infinite-scroll|real-time|spa,active,"Microblogging platform, requires login for most content",catalog-maintainers,,True,True,False,False
+linkedin,LinkedIn,https://www.linkedin.com,social-media,authentication|search|dynamic-content,blocked,"Professional networking, aggressive bot detection",catalog-maintainers,,True,False,False,True
+pinterest,Pinterest,https://www.pinterest.com,social-media,images|infinite-scroll|authentication|responsive,active,Visual discovery and bookmarking,catalog-maintainers,,False,False,False,False

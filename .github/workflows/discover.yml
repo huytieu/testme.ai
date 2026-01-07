@@ -1,0 +1,124 @@
+name: Discover Sites
+
+on:
+  schedule:
+    # Run weekly on Sundays at 00:00 UTC
+    - cron: "0 0 * * 0"
+  workflow_dispatch:
+    inputs:
+      max_sites:
+        description: "Maximum number of sites to discover"
+        required: false
+        default: "10"
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Configure Git
+        run: |
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
+
+      - name: Discover new sites (dry run)
+        run: |
+          python scripts/discover.py --dry-run --max-sites ${{ github.event.inputs.max_sites || '10' }}
+
+      - name: Create discovery branch
+        id: create_branch
+        run: |
+          BRANCH_NAME="discovery/candidates-$(date +%Y%m%d-%H%M%S)"
+          echo "branch_name=$BRANCH_NAME" >> $GITHUB_OUTPUT
+          git checkout -b "$BRANCH_NAME"
+
+      - name: Run discovery and update sites.yaml
+        run: |
+          python -c "
+          import sys
+          sys.path.insert(0, 'scripts')
+          from discover import discover_sites, create_site_entry, load_yaml, save_yaml
+          from pathlib import Path
+
+          SITES_FILE = Path('data/sites.yaml')
+
+          discovered = discover_sites()
+          if not discovered:
+              print('No new sites discovered')
+              sys.exit(0)
+
+          # Limit sites
+          max_sites = int('${{ github.event.inputs.max_sites }}' or '10')
+          discovered = discovered[:max_sites]
+
+          # Load and update
+          sites_data = load_yaml(SITES_FILE)
+          sites = sites_data.get('sites', [])
+
+          for disc in discovered:
+              entry = create_site_entry(disc)
+              sites.append(entry)
+              print(f'Added: {disc.domain}')
+
+          sites_data['sites'] = sites
+          save_yaml(SITES_FILE, sites_data)
+          print(f'Total sites now: {len(sites)}')
+          "
+
+      - name: Check for changes
+        id: check_changes
+        run: |
+          git diff --quiet data/sites.yaml || echo "changes=true" >> $GITHUB_OUTPUT
+
+      - name: Commit and push
+        if: steps.check_changes.outputs.changes == 'true'
+        run: |
+          git add data/sites.yaml
+          git commit -m "chore: add discovered site candidates"
+          git push -u origin ${{ steps.create_branch.outputs.branch_name }}
+
+      - name: Create Pull Request
+        if: steps.check_changes.outputs.changes == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh pr create \
+            --title "chore: discovered new candidate sites (review required)" \
+            --body "## Automated Discovery
+
+          This PR was created by the weekly discovery job.
+
+          ### Review Checklist
+
+          - [ ] Verify each site is appropriate for the catalog
+          - [ ] Update category assignments as needed
+          - [ ] Add relevant tags
+          - [ ] Update feature flags
+          - [ ] Remove the \`needs_review\` tag after verification
+
+          ### Important
+
+          This PR requires human review before merging. The discovery bot only suggests candidates based on curated source pages.
+
+          ---
+          *Created by the discovery workflow*" \
+            --label "needs-review"

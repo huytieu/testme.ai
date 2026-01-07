@@ -1,0 +1,141 @@
+# Categories and Taxonomy for Test Sites Catalog
+# This file defines allowed categories, tags, and feature keys
+
+# Primary categories - each site must have exactly one
+categories:
+  - id: e-commerce
+    name: E-Commerce
+    description: Online shopping, product catalogs, checkout flows
+  - id: social-media
+    name: Social Media
+    description: Social networking platforms and content sharing
+  - id: news-media
+    name: News & Media
+    description: News outlets, blogs, and media publications
+  - id: finance
+    name: Finance
+    description: Banking, payments, and financial services
+  - id: productivity
+    name: Productivity
+    description: Tools for work, collaboration, and organization
+  - id: entertainment
+    name: Entertainment
+    description: Streaming, gaming, and entertainment platforms
+  - id: education
+    name: Education
+    description: Learning platforms, courses, and educational resources
+  - id: government
+    name: Government
+    description: Government services and public sector sites
+  - id: healthcare
+    name: Healthcare
+    description: Health information and medical services
+  - id: travel
+    name: Travel
+    description: Travel booking, maps, and tourism
+  - id: utilities
+    name: Utilities
+    description: Web utilities, tools, and reference sites
+  - id: apis-data
+    name: APIs & Data
+    description: Public APIs, data sources, and developer tools
+  - id: test-sandbox
+    name: Test Sandboxes
+    description: Sites explicitly designed for testing
+
+# Tags - sites can have multiple tags
+tags:
+  # Functional characteristics
+  - id: forms
+    description: Contains forms for data input
+  - id: authentication
+    description: Has login/registration functionality
+  - id: search
+    description: Has search functionality
+  - id: pagination
+    description: Contains paginated content
+  - id: infinite-scroll
+    description: Uses infinite scrolling
+  - id: dynamic-content
+    description: Content loaded dynamically via JavaScript
+  - id: static-content
+    description: Primarily static HTML content
+  - id: api-driven
+    description: Heavily relies on API calls
+  - id: spa
+    description: Single Page Application
+  - id: mpa
+    description: Multi-Page Application
+  - id: responsive
+    description: Mobile-responsive design
+  - id: accessibility
+    description: Strong accessibility features
+
+  # Content types
+  - id: images
+    description: Heavy image content
+  - id: video
+    description: Video content
+  - id: audio
+    description: Audio content
+  - id: documents
+    description: Document viewing/download
+  - id: data-tables
+    description: Tabular data displays
+  - id: charts
+    description: Data visualizations and charts
+  - id: maps
+    description: Geographic maps
+  - id: real-time
+    description: Real-time data updates
+
+  # Technical characteristics
+  - id: cors-enabled
+    description: CORS headers allow cross-origin requests
+  - id: rate-limited
+    description: Known to rate limit requests
+  - id: captcha
+    description: Uses CAPTCHA challenges
+  - id: cookies-required
+    description: Requires cookies to function
+  - id: javascript-required
+    description: Requires JavaScript to function
+  - id: webdriver-friendly
+    description: Works well with WebDriver automation
+  - id: open-source
+    description: Open source project
+
+  # Purpose tags
+  - id: public-api
+    description: Offers public API access
+  - id: demo-data
+    description: Contains demo/sample data
+  - id: practice-target
+    description: Intended for testing/practice
+
+  # Status tags
+  - id: needs_review
+    description: Newly discovered, needs human review
+
+# Feature flags - boolean attributes for sites
+features:
+  - id: requires_login
+    description: Requires account login for core functionality
+  - id: has_captcha
+    description: Uses CAPTCHA or bot detection
+  - id: has_api
+    description: Provides API access
+  - id: mobile_app
+    description: Has companion mobile app
+  - id: ssl_only
+    description: HTTPS enforced
+  - id: allows_automation
+    description: Explicitly allows automation/testing
+  - id: has_robots_txt
+    description: Has robots.txt file
+  - id: gdpr_compliant
+    description: GDPR compliance mechanisms visible
+  - id: cookie_consent
+    description: Shows cookie consent dialogs
+  - id: two_factor
+    description: Supports 2FA
