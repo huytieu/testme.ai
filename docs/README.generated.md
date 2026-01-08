@@ -3,7 +3,7 @@
 > A curated collection of real websites for software testing, organized by category and tagged for easy discovery.
 
 <!-- This file is auto-generated. Do not edit directly. -->
-<!-- Last updated: 2026-01-07 05:43 UTC -->
+<!-- Last updated: 2026-01-08 02:54 UTC -->
 
 ## Overview
 

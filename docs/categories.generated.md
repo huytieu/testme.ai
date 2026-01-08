@@ -3,7 +3,7 @@
 > Complete reference for categories, tags, and feature flags.
 
 <!-- This file is auto-generated. Do not edit directly. -->
-<!-- Last updated: 2026-01-07 05:43 UTC -->
+<!-- Last updated: 2026-01-08 02:54 UTC -->
 
 ## Categories
 
