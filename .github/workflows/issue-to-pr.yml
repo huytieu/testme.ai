@@ -69,6 +69,30 @@ jobs:
               print('Missing required fields: name or url')
               sys.exit(1)
 
+          # Sanitize inputs to prevent injection attacks
+          # Remove any characters that could be used for shell/command injection
+          def sanitize(s, max_len=100):
+              if not s:
+                  return ''
+              # Keep only safe characters: alphanumeric, spaces, dots, hyphens, underscores
+              import string
+              allowed = string.ascii_letters + string.digits + ' .-_'
+              return ''.join(c for c in s[:max_len] if c in allowed).strip()
+
+          name = sanitize(name, 100)
+          if not name:
+              print('Invalid site name after sanitization')
+              sys.exit(1)
+
+          # Validate URL format
+          from urllib.parse import urlparse
+          parsed_url = urlparse(url if url.startswith('http') else f'https://{url}')
+          if parsed_url.scheme not in ('http', 'https') or not parsed_url.netloc:
+              print('Invalid URL format')
+              sys.exit(1)
+          # Reconstruct clean URL
+          url = f'{parsed_url.scheme}://{parsed_url.netloc}{parsed_url.path}'.rstrip('/')
+
           # Generate ID
           domain = url.replace('https://', '').replace('http://', '').split('/')[0]
           if domain.startswith('www.'):
@@ -137,25 +161,36 @@ jobs:
         id: create_branch
         env:
           ISSUE_NUMBER: ${{ github.event.issue.number }}
+          SITE_NAME: ${{ steps.parse_issue.outputs.site_name }}
         run: |
           BRANCH_NAME="add-site/issue-$ISSUE_NUMBER"
           echo "branch_name=$BRANCH_NAME" >> $GITHUB_OUTPUT
 
           git checkout -b "$BRANCH_NAME"
           git add data/sites.yaml
-          git commit -m "feat: add ${{ steps.parse_issue.outputs.site_name }}
+          # Use env var to prevent command injection from user-controlled site_name
+          git commit -m "feat: add ${SITE_NAME}
 
           Closes #$ISSUE_NUMBER"
           git push -u origin "$BRANCH_NAME"
+
+      - name: Ensure label exists
+        if: steps.parse_issue.outputs.duplicate != 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh label create "needs-review" --description "Requires human review" --color "FBCA04" 2>/dev/null || true
 
       - name: Create Pull Request
         if: steps.parse_issue.outputs.duplicate != 'true'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           ISSUE_NUMBER: ${{ github.event.issue.number }}
+          SITE_NAME: ${{ steps.parse_issue.outputs.site_name }}
         run: |
+          # Use env var to prevent command injection from user-controlled site_name
           gh pr create \
-            --title "feat: add ${{ steps.parse_issue.outputs.site_name }}" \
+            --title "feat: add ${SITE_NAME}" \
             --body "## Add Site Request
 
           This PR adds a new site to the catalog based on issue #$ISSUE_NUMBER.

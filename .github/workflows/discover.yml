@@ -41,8 +41,10 @@ jobs:
           git config --local user.name "github-actions[bot]"
 
       - name: Discover new sites (dry run)
+        env:
+          MAX_SITES: ${{ github.event.inputs.max_sites || '10' }}
         run: |
-          python scripts/discover.py --dry-run --max-sites ${{ github.event.inputs.max_sites || '10' }}
+          python scripts/discover.py --dry-run --max-sites "$MAX_SITES"
 
       - name: Create discovery branch
         id: create_branch
@@ -52,8 +54,11 @@ jobs:
           git checkout -b "$BRANCH_NAME"
 
       - name: Run discovery and update sites.yaml
+        env:
+          MAX_SITES: ${{ github.event.inputs.max_sites || '10' }}
         run: |
           python -c "
+          import os
           import sys
           sys.path.insert(0, 'scripts')
           from discover import discover_sites, create_site_entry, load_yaml, save_yaml
@@ -66,8 +71,11 @@ jobs:
               print('No new sites discovered')
               sys.exit(0)
 
-          # Limit sites
-          max_sites = int('${{ github.event.inputs.max_sites }}' or '10')
+          # Limit sites - read from env var to prevent injection
+          try:
+              max_sites = int(os.environ.get('MAX_SITES', '10'))
+          except ValueError:
+              max_sites = 10
           discovered = discovered[:max_sites]
 
           # Load and update
@@ -95,6 +103,13 @@ jobs:
           git add data/sites.yaml
           git commit -m "chore: add discovered site candidates"
           git push -u origin ${{ steps.create_branch.outputs.branch_name }}
+
+      - name: Ensure label exists
+        if: steps.check_changes.outputs.changes == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh label create "needs-review" --description "Requires human review" --color "FBCA04" 2>/dev/null || true
 
       - name: Create Pull Request
         if: steps.check_changes.outputs.changes == 'true'
