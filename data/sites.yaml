@@ -1,842 +1,875 @@
-# Test Sites Catalog - Site Data
-# This is the canonical source for all cataloged sites.
-# See docs/CONTRIBUTING.md for guidelines on adding sites.
-
 sites:
-  # === Test Sandboxes ===
-  - id: the-internet-heroku
-    name: The Internet (Heroku)
-    url: https://the-internet.herokuapp.com
-    category: test-sandbox
-    tags:
-      - practice-target
-      - webdriver-friendly
-      - forms
-      - authentication
-      - dynamic-content
-    features:
-      allows_automation: true
-      ssl_only: true
-    notes: Classic Selenium practice site with many UI patterns
-    added_by: catalog-maintainers
-    status: active
-
-  - id: automationexercise
-    name: Automation Exercise
-    url: https://automationexercise.com
-    category: test-sandbox
-    tags:
-      - practice-target
-      - forms
-      - authentication
-      - pagination
-    features:
-      allows_automation: true
-      ssl_only: true
-      requires_login: false
-    notes: Full e-commerce flow practice site
-    added_by: catalog-maintainers
-    status: active
-
-  - id: saucedemo
-    name: Sauce Demo
-    url: https://www.saucedemo.com
-    category: test-sandbox
-    tags:
-      - practice-target
-      - authentication
-      - webdriver-friendly
-      - forms
-    features:
-      allows_automation: true
-      ssl_only: true
-      requires_login: true
-    notes: Sauce Labs demo store for testing
-    added_by: catalog-maintainers
-    status: active
-
-  - id: demoblaze
-    name: Demoblaze
-    url: https://www.demoblaze.com
-    category: test-sandbox
-    tags:
-      - practice-target
-      - authentication
-      - api-driven
-      - dynamic-content
-    features:
-      allows_automation: true
-      ssl_only: true
-    notes: Product store demo for testing
-    added_by: catalog-maintainers
-    status: active
-
-  - id: uitestingplayground
-    name: UI Testing Playground
-    url: http://uitestingplayground.com
-    category: test-sandbox
-    tags:
-      - practice-target
-      - dynamic-content
-      - webdriver-friendly
-    features:
-      allows_automation: true
-      ssl_only: false
-    notes: Challenges for UI test automation
-    added_by: catalog-maintainers
-    status: active
-
-  - id: demoqa
-    name: DemoQA
-    url: https://demoqa.com
-    category: test-sandbox
-    tags:
-      - practice-target
-      - forms
-      - data-tables
-      - webdriver-friendly
-    features:
-      allows_automation: true
-      ssl_only: true
-    notes: ToolsQA practice site with various widgets
-    added_by: catalog-maintainers
-    status: active
-
-  - id: parabank
-    name: Parabank
-    url: https://parabank.parasoft.com
-    category: test-sandbox
-    tags:
-      - practice-target
-      - authentication
-      - forms
-      - data-tables
-    features:
-      allows_automation: true
-      ssl_only: true
-      requires_login: true
-    notes: Demo banking application for testing
-    added_by: catalog-maintainers
-    status: active
-
-  - id: httpbin
-    name: httpbin
-    url: https://httpbin.org
-    category: test-sandbox
-    tags:
-      - public-api
-      - cors-enabled
-      - practice-target
-    features:
-      has_api: true
-      allows_automation: true
-      ssl_only: true
-    notes: HTTP request/response testing service
-    added_by: catalog-maintainers
-    status: active
-
-  - id: reqres
-    name: Reqres
-    url: https://reqres.in
-    category: test-sandbox
-    tags:
-      - public-api
-      - cors-enabled
-      - demo-data
-      - practice-target
-    features:
-      has_api: true
-      allows_automation: true
-      ssl_only: true
-    notes: Fake REST API for testing and prototyping
-    added_by: catalog-maintainers
-    status: active
-
-  - id: jsonplaceholder
-    name: JSONPlaceholder
-    url: https://jsonplaceholder.typicode.com
-    category: test-sandbox
-    tags:
-      - public-api
-      - cors-enabled
-      - demo-data
-    features:
-      has_api: true
-      allows_automation: true
-      ssl_only: true
-    notes: Free fake API for testing and prototyping
-    added_by: catalog-maintainers
-    status: active
-
-  - id: restful-booker
-    name: Restful Booker
-    url: https://restful-booker.herokuapp.com
-    category: test-sandbox
-    tags:
-      - public-api
-      - practice-target
-      - authentication
-    features:
-      has_api: true
-      allows_automation: true
-      ssl_only: true
-    notes: API playground for booking system
-    added_by: catalog-maintainers
-    status: active
-
-  # === E-Commerce (Real Sites) ===
-  - id: amazon
-    name: Amazon
-    url: https://www.amazon.com
-    category: e-commerce
-    tags:
-      - search
-      - pagination
-      - dynamic-content
-      - authentication
-      - images
-      - responsive
-    features:
-      requires_login: false
-      has_captcha: true
-      ssl_only: true
-      cookie_consent: true
-    notes: Major e-commerce platform, rate limits aggressive automation
-    added_by: catalog-maintainers
-    status: active
-
-  - id: ebay
-    name: eBay
-    url: https://www.ebay.com
-    category: e-commerce
-    tags:
-      - search
-      - pagination
-      - authentication
-      - images
-      - forms
-    features:
-      requires_login: false
-      has_captcha: true
-      ssl_only: true
-    notes: Auction and shopping site
-    added_by: catalog-maintainers
-    status: active
-
-  - id: etsy
-    name: Etsy
-    url: https://www.etsy.com
-    category: e-commerce
-    tags:
-      - search
-      - pagination
-      - images
-      - responsive
-    features:
-      ssl_only: true
-      cookie_consent: true
-    notes: Handmade and vintage marketplace
-    added_by: catalog-maintainers
-    status: active
-
-  # === News & Media ===
-  - id: bbc-news
-    name: BBC News
-    url: https://www.bbc.com/news
-    category: news-media
-    tags:
-      - static-content
-      - responsive
-      - images
-      - video
-      - accessibility
-    features:
-      ssl_only: true
-      cookie_consent: true
-      gdpr_compliant: true
-    notes: UK public broadcaster news site
-    added_by: catalog-maintainers
-    status: active
-
-  - id: reuters
-    name: Reuters
-    url: https://www.reuters.com
-    category: news-media
-    tags:
-      - static-content
-      - images
-      - responsive
-      - search
-    features:
-      ssl_only: true
-      cookie_consent: true
-    notes: International news agency
-    added_by: catalog-maintainers
-    status: active
-
-  - id: npr
-    name: NPR
-    url: https://www.npr.org
-    category: news-media
-    tags:
-      - static-content
-      - audio
-      - responsive
-      - search
-    features:
-      ssl_only: true
-    notes: US public radio with articles and podcasts
-    added_by: catalog-maintainers
-    status: active
-
-  - id: hackernews
-    name: Hacker News
-    url: https://news.ycombinator.com
-    category: news-media
-    tags:
-      - static-content
-      - pagination
-      - mpa
-    features:
-      ssl_only: true
-      has_api: true
-    notes: Tech news aggregator, simple HTML structure
-    added_by: catalog-maintainers
-    status: active
-
-  # === Government ===
-  - id: usagov
-    name: USA.gov
-    url: https://www.usa.gov
-    category: government
-    tags:
-      - search
-      - static-content
-      - accessibility
-      - responsive
-    features:
-      ssl_only: true
-      has_robots_txt: true
-    notes: US government portal
-    added_by: catalog-maintainers
-    status: active
-
-  - id: govuk
-    name: GOV.UK
-    url: https://www.gov.uk
-    category: government
-    tags:
-      - search
-      - static-content
-      - accessibility
-      - responsive
-      - forms
-    features:
-      ssl_only: true
-      cookie_consent: true
-      gdpr_compliant: true
-    notes: UK government services portal, excellent accessibility
-    added_by: catalog-maintainers
-    status: active
-
-  - id: data-gov
-    name: Data.gov
-    url: https://data.gov
-    category: government
-    tags:
-      - search
-      - data-tables
-      - public-api
-      - documents
-    features:
-      ssl_only: true
-      has_api: true
-    notes: US government open data portal
-    added_by: catalog-maintainers
-    status: active
-
-  # === APIs & Data ===
-  - id: github-api
-    name: GitHub API
-    url: https://api.github.com
-    category: apis-data
-    tags:
-      - public-api
-      - cors-enabled
-      - rate-limited
-    features:
-      has_api: true
-      ssl_only: true
-    notes: GitHub REST API, requires token for higher rate limits
-    added_by: catalog-maintainers
-    status: active
-
-  - id: openweathermap
-    name: OpenWeatherMap
-    url: https://openweathermap.org
-    category: apis-data
-    tags:
-      - public-api
-      - maps
-      - real-time
-    features:
-      has_api: true
-      ssl_only: true
-      requires_login: true
-    notes: Weather data API, free tier available
-    added_by: catalog-maintainers
-    status: active
-
-  - id: pokeapi
-    name: PokeAPI
-    url: https://pokeapi.co
-    category: apis-data
-    tags:
-      - public-api
-      - cors-enabled
-      - demo-data
-    features:
-      has_api: true
-      ssl_only: true
-      allows_automation: true
-    notes: Free Pokemon data API
-    added_by: catalog-maintainers
-    status: active
-
-  - id: restcountries
-    name: REST Countries
-    url: https://restcountries.com
-    category: apis-data
-    tags:
-      - public-api
-      - cors-enabled
-      - demo-data
-    features:
-      has_api: true
-      ssl_only: true
-    notes: RESTful API for country data
-    added_by: catalog-maintainers
-    status: active
-
-  - id: openlibrary
-    name: Open Library
-    url: https://openlibrary.org
-    category: apis-data
-    tags:
-      - public-api
-      - search
-      - open-source
-    features:
-      has_api: true
-      ssl_only: true
-    notes: Open book data from Internet Archive
-    added_by: catalog-maintainers
-    status: active
-
-  # === Utilities ===
-  - id: wikipedia
-    name: Wikipedia
-    url: https://en.wikipedia.org
-    category: utilities
-    tags:
-      - search
-      - static-content
-      - public-api
-      - open-source
-    features:
-      has_api: true
-      ssl_only: true
-    notes: Free encyclopedia with API access
-    added_by: catalog-maintainers
-    status: active
-
-  - id: archive-org
-    name: Internet Archive
-    url: https://archive.org
-    category: utilities
-    tags:
-      - search
-      - documents
-      - video
-      - audio
-      - public-api
-    features:
-      has_api: true
-      ssl_only: true
-    notes: Digital library and Wayback Machine
-    added_by: catalog-maintainers
-    status: active
-
-  - id: wolframalpha
-    name: Wolfram Alpha
-    url: https://www.wolframalpha.com
-    category: utilities
-    tags:
-      - search
-      - dynamic-content
-      - charts
-    features:
-      ssl_only: true
-      has_api: true
-    notes: Computational knowledge engine
-    added_by: catalog-maintainers
-    status: active
-
-  - id: speedtest
-    name: Speedtest by Ookla
-    url: https://www.speedtest.net
-    category: utilities
-    tags:
-      - dynamic-content
-      - javascript-required
-      - charts
-    features:
-      ssl_only: true
-    notes: Internet speed test utility
-    added_by: catalog-maintainers
-    status: active
-
-  # === Education ===
-  - id: khan-academy
-    name: Khan Academy
-    url: https://www.khanacademy.org
-    category: education
-    tags:
-      - video
-      - authentication
-      - responsive
-      - spa
-    features:
-      ssl_only: true
-      requires_login: false
-    notes: Free educational videos and exercises
-    added_by: catalog-maintainers
-    status: active
-
-  - id: w3schools
-    name: W3Schools
-    url: https://www.w3schools.com
-    category: education
-    tags:
-      - static-content
-      - search
-      - responsive
-    features:
-      ssl_only: true
-    notes: Web development tutorials and references
-    added_by: catalog-maintainers
-    status: active
-
-  - id: mdn
-    name: MDN Web Docs
-    url: https://developer.mozilla.org
-    category: education
-    tags:
-      - static-content
-      - search
-      - responsive
-      - open-source
-    features:
-      ssl_only: true
-    notes: Mozilla web development documentation
-    added_by: catalog-maintainers
-    status: active
-
-  - id: freecodecamp
-    name: freeCodeCamp
-    url: https://www.freecodecamp.org
-    category: education
-    tags:
-      - authentication
-      - forms
-      - responsive
-      - open-source
-    features:
-      ssl_only: true
-      requires_login: true
-    notes: Free coding bootcamp and certifications
-    added_by: catalog-maintainers
-    status: active
-
-  # === Travel ===
-  - id: booking
-    name: Booking.com
-    url: https://www.booking.com
-    category: travel
-    tags:
-      - search
-      - forms
-      - dynamic-content
-      - maps
-      - responsive
-    features:
-      ssl_only: true
-      cookie_consent: true
-      gdpr_compliant: true
-    notes: Hotel and accommodation booking
-    added_by: catalog-maintainers
-    status: active
-
-  - id: tripadvisor
-    name: TripAdvisor
-    url: https://www.tripadvisor.com
-    category: travel
-    tags:
-      - search
-      - pagination
-      - images
-      - responsive
-    features:
-      ssl_only: true
-      cookie_consent: true
-    notes: Travel reviews and booking
-    added_by: catalog-maintainers
-    status: active
-
-  - id: openstreetmap
-    name: OpenStreetMap
-    url: https://www.openstreetmap.org
-    category: travel
-    tags:
-      - maps
-      - search
-      - open-source
-      - public-api
-    features:
-      has_api: true
-      ssl_only: true
-    notes: Free editable map of the world
-    added_by: catalog-maintainers
-    status: active
-
-  # === Entertainment ===
-  - id: imdb
-    name: IMDb
-    url: https://www.imdb.com
-    category: entertainment
-    tags:
-      - search
-      - pagination
-      - images
-      - responsive
-    features:
-      ssl_only: true
-    notes: Movie and TV database
-    added_by: catalog-maintainers
-    status: active
-
-  - id: spotify-web
-    name: Spotify Web Player
-    url: https://open.spotify.com
-    category: entertainment
-    tags:
-      - audio
-      - authentication
-      - spa
-      - dynamic-content
-    features:
-      ssl_only: true
-      requires_login: true
-      has_api: true
-    notes: Music streaming, requires login for full features
-    added_by: catalog-maintainers
-    status: active
-
-  - id: soundcloud
-    name: SoundCloud
-    url: https://soundcloud.com
-    category: entertainment
-    tags:
-      - audio
-      - search
-      - authentication
-      - dynamic-content
-    features:
-      ssl_only: true
-      has_api: true
-    notes: Audio streaming platform
-    added_by: catalog-maintainers
-    status: active
-
-  # === Finance ===
-  - id: yahoo-finance
-    name: Yahoo Finance
-    url: https://finance.yahoo.com
-    category: finance
-    tags:
-      - charts
-      - real-time
-      - search
-      - data-tables
-    features:
-      ssl_only: true
-      has_api: true
-    notes: Stock quotes and financial news
-    added_by: catalog-maintainers
-    status: active
-
-  - id: xe
-    name: XE Currency
-    url: https://www.xe.com
-    category: finance
-    tags:
-      - search
-      - real-time
-      - charts
-    features:
-      ssl_only: true
-    notes: Currency converter and exchange rates
-    added_by: catalog-maintainers
-    status: active
-
-  # === Healthcare ===
-  - id: webmd
-    name: WebMD
-    url: https://www.webmd.com
-    category: healthcare
-    tags:
-      - search
-      - static-content
-      - responsive
-    features:
-      ssl_only: true
-      cookie_consent: true
-    notes: Health information portal
-    added_by: catalog-maintainers
-    status: active
-
-  - id: mayoclinic
-    name: Mayo Clinic
-    url: https://www.mayoclinic.org
-    category: healthcare
-    tags:
-      - search
-      - static-content
-      - accessibility
-      - responsive
-    features:
-      ssl_only: true
-    notes: Medical information from Mayo Clinic
-    added_by: catalog-maintainers
-    status: active
-
-  # === Productivity ===
-  - id: todoist
-    name: Todoist
-    url: https://todoist.com
-    category: productivity
-    tags:
-      - authentication
-      - spa
-      - dynamic-content
-      - responsive
-    features:
-      ssl_only: true
-      requires_login: true
-      has_api: true
-      mobile_app: true
-    notes: Task management application
-    added_by: catalog-maintainers
-    status: active
-
-  - id: notion-site
-    name: Notion
-    url: https://www.notion.so
-    category: productivity
-    tags:
-      - authentication
-      - spa
-      - dynamic-content
-    features:
-      ssl_only: true
-      requires_login: true
-      has_api: true
-      mobile_app: true
-    notes: Workspace and note-taking app
-    added_by: catalog-maintainers
-    status: active
-
-  - id: trello
-    name: Trello
-    url: https://trello.com
-    category: productivity
-    tags:
-      - authentication
-      - spa
-      - dynamic-content
-      - responsive
-    features:
-      ssl_only: true
-      requires_login: true
-      has_api: true
-      mobile_app: true
-    notes: Kanban-style project management
-    added_by: catalog-maintainers
-    status: active
-
-  # === Social Media ===
-  - id: reddit
-    name: Reddit
-    url: https://www.reddit.com
-    category: social-media
-    tags:
-      - authentication
-      - pagination
-      - infinite-scroll
-      - dynamic-content
-    features:
-      ssl_only: true
-      has_api: true
-      requires_login: false
-    notes: Social news and discussion platform
-    added_by: catalog-maintainers
-    status: active
-
-  - id: twitter
-    name: X (Twitter)
-    url: https://x.com
-    category: social-media
-    tags:
-      - authentication
-      - infinite-scroll
-      - real-time
-      - spa
-    features:
-      ssl_only: true
-      has_api: true
-      requires_login: true
-    notes: Microblogging platform, requires login for most content
-    added_by: catalog-maintainers
-    status: active
-
-  - id: linkedin
-    name: LinkedIn
-    url: https://www.linkedin.com
-    category: social-media
-    tags:
-      - authentication
-      - search
-      - dynamic-content
-    features:
-      ssl_only: true
-      requires_login: true
-      has_captcha: true
-    notes: Professional networking, aggressive bot detection
-    added_by: catalog-maintainers
-    status: blocked
-
-  - id: pinterest
-    name: Pinterest
-    url: https://www.pinterest.com
-    category: social-media
-    tags:
-      - images
-      - infinite-scroll
-      - authentication
-      - responsive
-    features:
-      ssl_only: true
-      requires_login: false
-    notes: Visual discovery and bookmarking
-    added_by: catalog-maintainers
-    status: active
+- id: the-internet-heroku
+  name: The Internet (Heroku)
+  url: https://the-internet.herokuapp.com
+  category: test-sandbox
+  tags:
+  - practice-target
+  - webdriver-friendly
+  - forms
+  - authentication
+  - dynamic-content
+  features:
+    allows_automation: true
+    ssl_only: true
+  notes: Classic Selenium practice site with many UI patterns
+  added_by: catalog-maintainers
+  status: active
+- id: automationexercise
+  name: Automation Exercise
+  url: https://automationexercise.com
+  category: test-sandbox
+  tags:
+  - practice-target
+  - forms
+  - authentication
+  - pagination
+  features:
+    allows_automation: true
+    ssl_only: true
+    requires_login: false
+  notes: Full e-commerce flow practice site
+  added_by: catalog-maintainers
+  status: active
+- id: saucedemo
+  name: Sauce Demo
+  url: https://www.saucedemo.com
+  category: test-sandbox
+  tags:
+  - practice-target
+  - authentication
+  - webdriver-friendly
+  - forms
+  features:
+    allows_automation: true
+    ssl_only: true
+    requires_login: true
+  notes: Sauce Labs demo store for testing
+  added_by: catalog-maintainers
+  status: active
+- id: demoblaze
+  name: Demoblaze
+  url: https://www.demoblaze.com
+  category: test-sandbox
+  tags:
+  - practice-target
+  - authentication
+  - api-driven
+  - dynamic-content
+  features:
+    allows_automation: true
+    ssl_only: true
+  notes: Product store demo for testing
+  added_by: catalog-maintainers
+  status: active
+- id: uitestingplayground
+  name: UI Testing Playground
+  url: http://uitestingplayground.com
+  category: test-sandbox
+  tags:
+  - practice-target
+  - dynamic-content
+  - webdriver-friendly
+  features:
+    allows_automation: true
+    ssl_only: false
+  notes: Challenges for UI test automation
+  added_by: catalog-maintainers
+  status: active
+- id: demoqa
+  name: DemoQA
+  url: https://demoqa.com
+  category: test-sandbox
+  tags:
+  - practice-target
+  - forms
+  - data-tables
+  - webdriver-friendly
+  features:
+    allows_automation: true
+    ssl_only: true
+  notes: ToolsQA practice site with various widgets
+  added_by: catalog-maintainers
+  status: active
+- id: parabank
+  name: Parabank
+  url: https://parabank.parasoft.com
+  category: test-sandbox
+  tags:
+  - practice-target
+  - authentication
+  - forms
+  - data-tables
+  features:
+    allows_automation: true
+    ssl_only: true
+    requires_login: true
+  notes: Demo banking application for testing
+  added_by: catalog-maintainers
+  status: active
+- id: httpbin
+  name: httpbin
+  url: https://httpbin.org
+  category: test-sandbox
+  tags:
+  - public-api
+  - cors-enabled
+  - practice-target
+  features:
+    has_api: true
+    allows_automation: true
+    ssl_only: true
+  notes: HTTP request/response testing service
+  added_by: catalog-maintainers
+  status: active
+- id: reqres
+  name: Reqres
+  url: https://reqres.in
+  category: test-sandbox
+  tags:
+  - public-api
+  - cors-enabled
+  - demo-data
+  - practice-target
+  features:
+    has_api: true
+    allows_automation: true
+    ssl_only: true
+  notes: Fake REST API for testing and prototyping
+  added_by: catalog-maintainers
+  status: active
+- id: jsonplaceholder
+  name: JSONPlaceholder
+  url: https://jsonplaceholder.typicode.com
+  category: test-sandbox
+  tags:
+  - public-api
+  - cors-enabled
+  - demo-data
+  features:
+    has_api: true
+    allows_automation: true
+    ssl_only: true
+  notes: Free fake API for testing and prototyping
+  added_by: catalog-maintainers
+  status: active
+- id: restful-booker
+  name: Restful Booker
+  url: https://restful-booker.herokuapp.com
+  category: test-sandbox
+  tags:
+  - public-api
+  - practice-target
+  - authentication
+  features:
+    has_api: true
+    allows_automation: true
+    ssl_only: true
+  notes: API playground for booking system
+  added_by: catalog-maintainers
+  status: active
+- id: amazon
+  name: Amazon
+  url: https://www.amazon.com
+  category: e-commerce
+  tags:
+  - search
+  - pagination
+  - dynamic-content
+  - authentication
+  - images
+  - responsive
+  features:
+    requires_login: false
+    has_captcha: true
+    ssl_only: true
+    cookie_consent: true
+  notes: Major e-commerce platform, rate limits aggressive automation
+  added_by: catalog-maintainers
+  status: active
+- id: ebay
+  name: eBay
+  url: https://www.ebay.com
+  category: e-commerce
+  tags:
+  - search
+  - pagination
+  - authentication
+  - images
+  - forms
+  features:
+    requires_login: false
+    has_captcha: true
+    ssl_only: true
+  notes: Auction and shopping site
+  added_by: catalog-maintainers
+  status: active
+- id: etsy
+  name: Etsy
+  url: https://www.etsy.com
+  category: e-commerce
+  tags:
+  - search
+  - pagination
+  - images
+  - responsive
+  features:
+    ssl_only: true
+    cookie_consent: true
+  notes: Handmade and vintage marketplace
+  added_by: catalog-maintainers
+  status: active
+- id: bbc-news
+  name: BBC News
+  url: https://www.bbc.com/news
+  category: news-media
+  tags:
+  - static-content
+  - responsive
+  - images
+  - video
+  - accessibility
+  features:
+    ssl_only: true
+    cookie_consent: true
+    gdpr_compliant: true
+  notes: UK public broadcaster news site
+  added_by: catalog-maintainers
+  status: active
+- id: reuters
+  name: Reuters
+  url: https://www.reuters.com
+  category: news-media
+  tags:
+  - static-content
+  - images
+  - responsive
+  - search
+  features:
+    ssl_only: true
+    cookie_consent: true
+  notes: International news agency
+  added_by: catalog-maintainers
+  status: active
+- id: npr
+  name: NPR
+  url: https://www.npr.org
+  category: news-media
+  tags:
+  - static-content
+  - audio
+  - responsive
+  - search
+  features:
+    ssl_only: true
+  notes: US public radio with articles and podcasts
+  added_by: catalog-maintainers
+  status: active
+- id: hackernews
+  name: Hacker News
+  url: https://news.ycombinator.com
+  category: news-media
+  tags:
+  - static-content
+  - pagination
+  - mpa
+  features:
+    ssl_only: true
+    has_api: true
+  notes: Tech news aggregator, simple HTML structure
+  added_by: catalog-maintainers
+  status: active
+- id: usagov
+  name: USA.gov
+  url: https://www.usa.gov
+  category: government
+  tags:
+  - search
+  - static-content
+  - accessibility
+  - responsive
+  features:
+    ssl_only: true
+    has_robots_txt: true
+  notes: US government portal
+  added_by: catalog-maintainers
+  status: active
+- id: govuk
+  name: GOV.UK
+  url: https://www.gov.uk
+  category: government
+  tags:
+  - search
+  - static-content
+  - accessibility
+  - responsive
+  - forms
+  features:
+    ssl_only: true
+    cookie_consent: true
+    gdpr_compliant: true
+  notes: UK government services portal, excellent accessibility
+  added_by: catalog-maintainers
+  status: active
+- id: data-gov
+  name: Data.gov
+  url: https://data.gov
+  category: government
+  tags:
+  - search
+  - data-tables
+  - public-api
+  - documents
+  features:
+    ssl_only: true
+    has_api: true
+  notes: US government open data portal
+  added_by: catalog-maintainers
+  status: active
+- id: github-api
+  name: GitHub API
+  url: https://api.github.com
+  category: apis-data
+  tags:
+  - public-api
+  - cors-enabled
+  - rate-limited
+  features:
+    has_api: true
+    ssl_only: true
+  notes: GitHub REST API, requires token for higher rate limits
+  added_by: catalog-maintainers
+  status: active
+- id: openweathermap
+  name: OpenWeatherMap
+  url: https://openweathermap.org
+  category: apis-data
+  tags:
+  - public-api
+  - maps
+  - real-time
+  features:
+    has_api: true
+    ssl_only: true
+    requires_login: true
+  notes: Weather data API, free tier available
+  added_by: catalog-maintainers
+  status: active
+- id: pokeapi
+  name: PokeAPI
+  url: https://pokeapi.co
+  category: apis-data
+  tags:
+  - public-api
+  - cors-enabled
+  - demo-data
+  features:
+    has_api: true
+    ssl_only: true
+    allows_automation: true
+  notes: Free Pokemon data API
+  added_by: catalog-maintainers
+  status: active
+- id: restcountries
+  name: REST Countries
+  url: https://restcountries.com
+  category: apis-data
+  tags:
+  - public-api
+  - cors-enabled
+  - demo-data
+  features:
+    has_api: true
+    ssl_only: true
+  notes: RESTful API for country data
+  added_by: catalog-maintainers
+  status: active
+- id: openlibrary
+  name: Open Library
+  url: https://openlibrary.org
+  category: apis-data
+  tags:
+  - public-api
+  - search
+  - open-source
+  features:
+    has_api: true
+    ssl_only: true
+  notes: Open book data from Internet Archive
+  added_by: catalog-maintainers
+  status: active
+- id: wikipedia
+  name: Wikipedia
+  url: https://en.wikipedia.org
+  category: utilities
+  tags:
+  - search
+  - static-content
+  - public-api
+  - open-source
+  features:
+    has_api: true
+    ssl_only: true
+  notes: Free encyclopedia with API access
+  added_by: catalog-maintainers
+  status: active
+- id: archive-org
+  name: Internet Archive
+  url: https://archive.org
+  category: utilities
+  tags:
+  - search
+  - documents
+  - video
+  - audio
+  - public-api
+  features:
+    has_api: true
+    ssl_only: true
+  notes: Digital library and Wayback Machine
+  added_by: catalog-maintainers
+  status: active
+- id: wolframalpha
+  name: Wolfram Alpha
+  url: https://www.wolframalpha.com
+  category: utilities
+  tags:
+  - search
+  - dynamic-content
+  - charts
+  features:
+    ssl_only: true
+    has_api: true
+  notes: Computational knowledge engine
+  added_by: catalog-maintainers
+  status: active
+- id: speedtest
+  name: Speedtest by Ookla
+  url: https://www.speedtest.net
+  category: utilities
+  tags:
+  - dynamic-content
+  - javascript-required
+  - charts
+  features:
+    ssl_only: true
+  notes: Internet speed test utility
+  added_by: catalog-maintainers
+  status: active
+- id: khan-academy
+  name: Khan Academy
+  url: https://www.khanacademy.org
+  category: education
+  tags:
+  - video
+  - authentication
+  - responsive
+  - spa
+  features:
+    ssl_only: true
+    requires_login: false
+  notes: Free educational videos and exercises
+  added_by: catalog-maintainers
+  status: active
+- id: w3schools
+  name: W3Schools
+  url: https://www.w3schools.com
+  category: education
+  tags:
+  - static-content
+  - search
+  - responsive
+  features:
+    ssl_only: true
+  notes: Web development tutorials and references
+  added_by: catalog-maintainers
+  status: active
+- id: mdn
+  name: MDN Web Docs
+  url: https://developer.mozilla.org
+  category: education
+  tags:
+  - static-content
+  - search
+  - responsive
+  - open-source
+  features:
+    ssl_only: true
+  notes: Mozilla web development documentation
+  added_by: catalog-maintainers
+  status: active
+- id: freecodecamp
+  name: freeCodeCamp
+  url: https://www.freecodecamp.org
+  category: education
+  tags:
+  - authentication
+  - forms
+  - responsive
+  - open-source
+  features:
+    ssl_only: true
+    requires_login: true
+  notes: Free coding bootcamp and certifications
+  added_by: catalog-maintainers
+  status: active
+- id: booking
+  name: Booking.com
+  url: https://www.booking.com
+  category: travel
+  tags:
+  - search
+  - forms
+  - dynamic-content
+  - maps
+  - responsive
+  features:
+    ssl_only: true
+    cookie_consent: true
+    gdpr_compliant: true
+  notes: Hotel and accommodation booking
+  added_by: catalog-maintainers
+  status: active
+- id: tripadvisor
+  name: TripAdvisor
+  url: https://www.tripadvisor.com
+  category: travel
+  tags:
+  - search
+  - pagination
+  - images
+  - responsive
+  features:
+    ssl_only: true
+    cookie_consent: true
+  notes: Travel reviews and booking
+  added_by: catalog-maintainers
+  status: active
+- id: openstreetmap
+  name: OpenStreetMap
+  url: https://www.openstreetmap.org
+  category: travel
+  tags:
+  - maps
+  - search
+  - open-source
+  - public-api
+  features:
+    has_api: true
+    ssl_only: true
+  notes: Free editable map of the world
+  added_by: catalog-maintainers
+  status: active
+- id: imdb
+  name: IMDb
+  url: https://www.imdb.com
+  category: entertainment
+  tags:
+  - search
+  - pagination
+  - images
+  - responsive
+  features:
+    ssl_only: true
+  notes: Movie and TV database
+  added_by: catalog-maintainers
+  status: active
+- id: spotify-web
+  name: Spotify Web Player
+  url: https://open.spotify.com
+  category: entertainment
+  tags:
+  - audio
+  - authentication
+  - spa
+  - dynamic-content
+  features:
+    ssl_only: true
+    requires_login: true
+    has_api: true
+  notes: Music streaming, requires login for full features
+  added_by: catalog-maintainers
+  status: active
+- id: soundcloud
+  name: SoundCloud
+  url: https://soundcloud.com
+  category: entertainment
+  tags:
+  - audio
+  - search
+  - authentication
+  - dynamic-content
+  features:
+    ssl_only: true
+    has_api: true
+  notes: Audio streaming platform
+  added_by: catalog-maintainers
+  status: active
+- id: yahoo-finance
+  name: Yahoo Finance
+  url: https://finance.yahoo.com
+  category: finance
+  tags:
+  - charts
+  - real-time
+  - search
+  - data-tables
+  features:
+    ssl_only: true
+    has_api: true
+  notes: Stock quotes and financial news
+  added_by: catalog-maintainers
+  status: active
+- id: xe
+  name: XE Currency
+  url: https://www.xe.com
+  category: finance
+  tags:
+  - search
+  - real-time
+  - charts
+  features:
+    ssl_only: true
+  notes: Currency converter and exchange rates
+  added_by: catalog-maintainers
+  status: active
+- id: webmd
+  name: WebMD
+  url: https://www.webmd.com
+  category: healthcare
+  tags:
+  - search
+  - static-content
+  - responsive
+  features:
+    ssl_only: true
+    cookie_consent: true
+  notes: Health information portal
+  added_by: catalog-maintainers
+  status: active
+- id: mayoclinic
+  name: Mayo Clinic
+  url: https://www.mayoclinic.org
+  category: healthcare
+  tags:
+  - search
+  - static-content
+  - accessibility
+  - responsive
+  features:
+    ssl_only: true
+  notes: Medical information from Mayo Clinic
+  added_by: catalog-maintainers
+  status: active
+- id: todoist
+  name: Todoist
+  url: https://todoist.com
+  category: productivity
+  tags:
+  - authentication
+  - spa
+  - dynamic-content
+  - responsive
+  features:
+    ssl_only: true
+    requires_login: true
+    has_api: true
+    mobile_app: true
+  notes: Task management application
+  added_by: catalog-maintainers
+  status: active
+- id: notion-site
+  name: Notion
+  url: https://www.notion.so
+  category: productivity
+  tags:
+  - authentication
+  - spa
+  - dynamic-content
+  features:
+    ssl_only: true
+    requires_login: true
+    has_api: true
+    mobile_app: true
+  notes: Workspace and note-taking app
+  added_by: catalog-maintainers
+  status: active
+- id: trello
+  name: Trello
+  url: https://trello.com
+  category: productivity
+  tags:
+  - authentication
+  - spa
+  - dynamic-content
+  - responsive
+  features:
+    ssl_only: true
+    requires_login: true
+    has_api: true
+    mobile_app: true
+  notes: Kanban-style project management
+  added_by: catalog-maintainers
+  status: active
+- id: reddit
+  name: Reddit
+  url: https://www.reddit.com
+  category: social-media
+  tags:
+  - authentication
+  - pagination
+  - infinite-scroll
+  - dynamic-content
+  features:
+    ssl_only: true
+    has_api: true
+    requires_login: false
+  notes: Social news and discussion platform
+  added_by: catalog-maintainers
+  status: active
+- id: twitter
+  name: X (Twitter)
+  url: https://x.com
+  category: social-media
+  tags:
+  - authentication
+  - infinite-scroll
+  - real-time
+  - spa
+  features:
+    ssl_only: true
+    has_api: true
+    requires_login: true
+  notes: Microblogging platform, requires login for most content
+  added_by: catalog-maintainers
+  status: active
+- id: linkedin
+  name: LinkedIn
+  url: https://www.linkedin.com
+  category: social-media
+  tags:
+  - authentication
+  - search
+  - dynamic-content
+  features:
+    ssl_only: true
+    requires_login: true
+    has_captcha: true
+  notes: Professional networking, aggressive bot detection
+  added_by: catalog-maintainers
+  status: blocked
+- id: pinterest
+  name: Pinterest
+  url: https://www.pinterest.com
+  category: social-media
+  tags:
+  - images
+  - infinite-scroll
+  - authentication
+  - responsive
+  features:
+    ssl_only: true
+    requires_login: false
+  notes: Visual discovery and bookmarking
+  added_by: catalog-maintainers
+  status: active
+- id: oyyi-xyz
+  name: Oyyi Xyz
+  url: https://oyyi.xyz/docs/1.0
+  category: apis-data
+  tags:
+  - needs_review
+  features: {}
+  notes: Discovered from Public APIs GitHub - needs review
+  added_by: discovery-bot
+  status: active
+- id: docs-graphhopper-com
+  name: Docs Graphhopper
+  url: https://docs.graphhopper.com/
+  category: apis-data
+  tags:
+  - needs_review
+  features: {}
+  notes: Discovered from Public APIs GitHub - needs review
+  added_by: discovery-bot
+  status: active
+- id: api-creativecommons-engineering
+  name: Api Creativecommons Engineering
+  url: https://api.creativecommons.engineering/
+  category: apis-data
+  tags:
+  - needs_review
+  features: {}
+  notes: Discovered from Public APIs GitHub - needs review
+  added_by: discovery-bot
+  status: active
+- id: api-cfl-ca
+  name: Api Cfl Ca
+  url: https://api.cfl.ca/
+  category: apis-data
+  tags:
+  - needs_review
+  features: {}
+  notes: Discovered from Public APIs GitHub - needs review
+  added_by: discovery-bot
+  status: active
+- id: postalpincode-in
+  name: Postalpincode In
+  url: https://www.postalpincode.in/Api-Details
+  category: apis-data
+  tags:
+  - needs_review
+  features: {}
+  notes: Discovered from Public APIs GitHub - needs review
+  added_by: discovery-bot
+  status: active
+- id: hko-gov-hk
+  name: Hko Gov Hk
+  url: https://www.hko.gov.hk/en/abouthko/opendata_intro.htm
+  category: apis-data
+  tags:
+  - needs_review
+  features: {}
+  notes: Discovered from Public APIs GitHub - needs review
+  added_by: discovery-bot
+  status: active
+- id: developer-vimeo-com
+  name: Developer Vimeo
+  url: https://developer.vimeo.com/
+  category: apis-data
+  tags:
+  - needs_review
+  features: {}
+  notes: Discovered from Public APIs GitHub - needs review
+  added_by: discovery-bot
+  status: active
+- id: voidly-ai
+  name: Voidly Ai
+  url: https://voidly.ai/api-docs
+  category: apis-data
+  tags:
+  - needs_review
+  features: {}
+  notes: Discovered from Public APIs GitHub - needs review
+  added_by: discovery-bot
+  status: active
+- id: geonames-org
+  name: Geonames
+  url: https://www.geonames.org/export/web-services.html
+  category: apis-data
+  tags:
+  - needs_review
+  features: {}
+  notes: Discovered from Public APIs GitHub - needs review
+  added_by: discovery-bot
+  status: active
+- id: dadosabertos-camara-leg-br
+  name: Dadosabertos Camara Leg Br
+  url: https://dadosabertos.camara.leg.br/swagger/api.html
+  category: apis-data
+  tags:
+  - needs_review
+  features: {}
+  notes: Discovered from Public APIs GitHub - needs review
+  added_by: discovery-bot
+  status: active
